@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gridiron Undefeated</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="logo">GRIDIRON <span>UNDEFEATED</span></div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#players">Players</a>
+        <a href="#about">About</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <p class="eyebrow">BUILD YOUR ALL-TIME TEAM</p>
+        <h1>LEGENDS ARE<br /><span>NEVER FORGOTTEN.</span></h1>
+        <p class="hero-description">
+          Explore NFL history, discover legendary players, and build the
+          ultimate undefeated team.
+        </p>
+        <a class="hero-button" href="#players">EXPLORE PLAYERS</a>
+      </section>
+
+      <section class="stats-overview">
+        <div class="overview-card">
+          <h2>1966–2025</h2>
+          <p>SEASONS COVERED</p>
+        </div>
+        <div class="overview-card">
+          <h2>13,250</h2>
+          <p>PLAYER RECORDS</p>
+        </div>
+        <div class="overview-card">
+          <h2>12</h2>
+          <p>ROSTER POSITIONS</p>
+        </div>
+      </section>
+
+      <section class="players-section" id="players">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EXPLORE THE DATABASE</p>
+            <h2>PLAYER DIRECTORY</h2>
+          </div>
+          <span class="demo-label">FRONTEND DEMO</span>
+        </div>
+
+        <input type="text" id="searchInput" placeholder="Search players..." />
+
+        <div class="filters" id="filters">
+          <button class="filter active" data-position="All">All</button>
+          <button class="filter" data-position="QB">QB</button>
+          <button class="filter" data-position="RB">RB</button>
+          <button class="filter" data-position="WR">WR</button>
+          <button class="filter" data-position="TE">TE</button>
+          <button class="filter" data-position="LB">LB</button>
+          <button class="filter" data-position="CB">CB</button>
+        </div>
+
+        <div id="playerGrid" class="player-grid"></div>
+      </section>
+
+      <section class="about-section" id="about">
+        <p class="eyebrow">ABOUT THE PROJECT</p>
+        <h2>THE HISTORY OF THE GAME.</h2>
+        <p>
+          Gridiron Undefeated is a historical NFL player database and
+          team-building game. The goal is to use decades of player statistics to
+          build the ultimate roster using players from different eras of
+          professional football.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>GRIDIRON UNDEFEATED © 2026</p>
+      <p>Project prototype — backend integration in progress.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
