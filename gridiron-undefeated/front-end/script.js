@@ -1,123 +1,67 @@
-const players = [
-  {
-    name: "Example Quarterback",
-    position: "QB",
-    team: "Seattle Seahawks",
-    era: "2010s",
-    stat: "4,500",
-    statName: "PASS YARDS",
-  },
-  {
-    name: "Example Running Back",
-    position: "RB",
-    team: "Denver Broncos",
-    era: "1990s",
-    stat: "1,450",
-    statName: "RUSH YARDS",
-  },
-  {
-    name: "Example Receiver",
-    position: "WR",
-    team: "San Francisco 49ers",
-    era: "2000s",
-    stat: "1,300",
-    statName: "REC YARDS",
-  },
-  {
-    name: "Example Tight End",
-    position: "TE",
-    team: "Kansas City Chiefs",
-    era: "2020s",
-    stat: "950",
-    statName: "REC YARDS",
-  },
-  {
-    name: "Example Linebacker",
-    position: "LB",
-    team: "Pittsburgh Steelers",
-    era: "1980s",
-    stat: "120",
-    statName: "TACKLES",
-  },
-  {
-    name: "Example Cornerback",
-    position: "CB",
-    team: "New England Patriots",
-    era: "2010s",
-    stat: "6",
-    statName: "INTERCEPTIONS",
-  },
-];
-
-// Get the HTML elements
-const playerGrid = document.getElementById("playerGrid");
 const searchInput = document.getElementById("searchInput");
-const filterButtons = document.querySelectorAll(".filter");
+const playerGrid = document.getElementById("playerGrid");
+const positionButtons = document.querySelectorAll("[data-position]");
 
 let selectedPosition = "All";
 
-// Display players on the page
-function displayPlayers() {
-  const searchText = searchInput.value.toLowerCase();
+async function loadPlayers() {
+  const search = searchInput.value;
 
-  const filteredPlayers = players.filter(function (player) {
-    const matchesSearch =
-      player.name.toLowerCase().includes(searchText) ||
-      player.team.toLowerCase().includes(searchText);
-
-    const matchesPosition =
-      selectedPosition === "All" || player.position === selectedPosition;
-
-    return matchesSearch && matchesPosition;
+  const params = new URLSearchParams({
+    search: search,
+    position: selectedPosition,
   });
 
-  playerGrid.innerHTML = "";
-  const playerCount = document.getElementById("playerCount");
+  playerGrid.textContent = "Loading players...";
 
-  playerCount.textContent = "Showing players: " + filteredPlayers.length;
+  try {
+    const response = await fetch(`/api/players?${params}`);
 
-  filteredPlayers.forEach(function (player) {
-    const card = document.createElement("div");
+    if (!response.ok) {
+      throw new Error("Could not load players.");
+    }
 
-    card.className = "player-card";
+    const players = await response.json();
 
-    card.innerHTML = `
-            <span class="position-tag">${player.position}</span>
-            <h3>${player.name}</h3>
-            <p class="team">${player.team}</p>
-            <p class="team">${player.era}</p>
-
-            <div class="player-stats">
-                <strong>${player.stat}</strong>
-                <small>${player.statName}</small>
-            </div>
-        `;
-
-    playerGrid.appendChild(card);
-  });
-
-  if (filteredPlayers.length === 0) {
-    playerGrid.innerHTML = "<p>No players found.</p>";
+    displayPlayers(players);
+  } catch (error) {
+    playerGrid.textContent = "Unable to load players. Please try again.";
+    console.error(error);
   }
 }
 
-// Search when the user types
-searchInput.addEventListener("input", displayPlayers);
+function displayPlayers(players) {
+  playerGrid.innerHTML = "";
 
-// Filter players by position
-filterButtons.forEach(function (button) {
-  button.addEventListener("click", function () {
-    filterButtons.forEach(function (btn) {
-      btn.classList.remove("active");
-    });
+  if (players.length === 0) {
+    playerGrid.textContent = "No players found.";
+    return;
+  }
 
-    button.classList.add("active");
+  players.forEach((player) => {
+    const card = document.createElement("div");
+    card.classList.add("player-card");
 
+    const name = document.createElement("h3");
+    name.textContent = player.player_name;
+
+    const position = document.createElement("p");
+    position.textContent = player.primary_position || "Unassigned";
+
+    card.appendChild(name);
+    card.appendChild(position);
+
+    playerGrid.appendChild(card);
+  });
+}
+
+searchInput.addEventListener("input", loadPlayers);
+
+positionButtons.forEach((button) => {
+  button.addEventListener("click", () => {
     selectedPosition = button.dataset.position;
-
-    displayPlayers();
+    loadPlayers();
   });
 });
 
-// Load players when the page opens
-displayPlayers();
+loadPlayers();
