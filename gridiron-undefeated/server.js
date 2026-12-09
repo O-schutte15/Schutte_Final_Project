@@ -122,6 +122,59 @@ app.post("/api/roster", (req, res) => {
   });
 });
 
+// Update a player in an existing roster slot
+app.put("/api/roster/:slot", (req, res) => {
+  const { player_id } = req.body;
+  const rosterSlot = req.params.slot;
+
+  if (!player_id) {
+    return res.status(400).json({
+      error: "Player ID is required.",
+    });
+  }
+
+  const player = db
+    .prepare(
+      `
+        SELECT player_id, player_name, primary_position
+        FROM player_primary_positions
+        WHERE player_id = ?
+    `,
+    )
+    .get(String(player_id));
+
+  if (!player) {
+    return res.status(404).json({
+      error: "Player not found.",
+    });
+  }
+
+  const result = db
+    .prepare(
+      `
+        UPDATE roster_selections
+        SET player_id = ?, player_name = ?, primary_position = ?
+        WHERE roster_slot = ?
+    `,
+    )
+    .run(
+      String(player.player_id),
+      player.player_name,
+      player.primary_position,
+      rosterSlot,
+    );
+
+  if (result.changes === 0) {
+    return res.status(404).json({
+      error: "Roster slot not found.",
+    });
+  }
+
+  res.json({
+    message: "Roster player updated.",
+    player: player,
+  });
+});
 // Remove a player from a roster slot
 app.delete("/api/roster/:slot", (req, res) => {
   const result = db
