@@ -72,6 +72,9 @@ function displayPlayers() {
   });
 
   playerGrid.innerHTML = "";
+  const playerCount = document.getElementById("playerCount");
+
+  playerCount.textContent = "Showing players: " + filteredPlayers.length;
 
   filteredPlayers.forEach(function (player) {
     const card = document.createElement("div");
