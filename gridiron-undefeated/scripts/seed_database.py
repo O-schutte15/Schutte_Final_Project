@@ -10,7 +10,7 @@ project_folder = Path(__file__).resolve().parent.parent
 csv_folder = project_folder / "data" / "ready_for_database"
 
 # Create a separate test database
-database_path = project_folder / "data" / "gridiron_undefeated_test.db"
+database_path = project_folder / "data" / "gridiron_undefeated.db"
 
 # Connect to the test database
 connection = sqlite3.connect(database_path)
